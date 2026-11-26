@@ -18,7 +18,7 @@
     "vite",
     "mathjs"
   ],
-  "author": "",
+  "author": "ashutosh",
   "license": "MIT",
   "dependencies": {
     "mathjs": "^14.0.0"
