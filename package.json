@@ -1,0 +1,23 @@
+{
+  "name": "calcunit",
+  "version": "1.0.0",
+  "description": "CalcUnit — Standard, Scientific Calculator and Unit Converter",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "vite build && electron .",
+    "electron:dev": "ELECTRON_DEV=true electron ."
+  },
+  "keywords": ["calculator", "unit-converter", "electron", "vite", "mathjs"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mathjs": "^14.0.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcUnit</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.svg" alt="" class="brand-icon" width="22" height="22" />
+        <span class="brand-name">CalcUnit</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Calculator modes">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="standard">Standard</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="scientific">Scientific</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="converter">Converter</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="history-toggle-btn" class="icon-btn" aria-label="Toggle history" aria-expanded="false" title="History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 14" />
+          </svg>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Switch theme" title="Theme: Dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" id="about-btn" class="icon-btn" aria-label="About CalcUnit" title="About">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="calculator-view" class="calculator-panel" aria-label="Calculator">
+        <div class="display-box">
+          <div class="display-meta">
+            <button type="button" id="angle-mode-btn" class="badge-btn hidden" title="Toggle Degree / Radian">DEG</button>
+            <span id="theme-indicator" class="meta-label">Dark</span>
+            <button type="button" id="copy-calc-btn" class="copy-btn" aria-label="Copy result" title="Copy result">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div id="expression-display" class="expression-display" aria-live="polite"></div>
+          <div id="result-display" class="result-display" aria-live="polite">0</div>
+        </div>
+
+        <div id="scientific-keypad" class="scientific-keypad hidden" aria-label="Scientific functions">
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="sin(">sin</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="cos(">cos</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="tan(">tan</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="log(">log</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="ln(">ln</button>
+
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="asin(">sin⁻¹</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="acos(">cos⁻¹</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="atan(">tan⁻¹</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="sqrt(">√</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="cbrt(">∛</button>
+
+          <button type="button" class="btn btn-fn" data-action="token" data-value="^2">x²</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value="^3">x³</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value="^">xʸ</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value="!">n!</button>
+          <button type="button" class="btn btn-fn" data-action="fn" data-value="abs(">|x|</button>
+
+          <button type="button" class="btn btn-fn" data-action="token" data-value="π">π</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value="e">e</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value="e">EE</button>
+          <button type="button" class="btn btn-fn" data-action="ans">Ans</button>
+          <button type="button" class="btn btn-fn" data-action="toggle-angle" id="sci-angle-btn">DEG</button>
+        </div>
+
+        <div class="standard-utility-row">
+          <button type="button" class="btn btn-fn btn-sm" data-action="ans">Ans</button>
+          <button type="button" class="btn btn-fn btn-sm" data-action="token" data-value="%">%</button>
+          <button type="button" class="btn btn-fn btn-sm" data-action="backspace" aria-label="Backspace">⌫</button>
+        </div>
+
+        <div class="standard-keypad" aria-label="Standard keypad">
+          <button type="button" class="btn btn-fn" data-action="clear">AC</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value="(">(</button>
+          <button type="button" class="btn btn-fn" data-action="token" data-value=")">)</button>
+          <button type="button" class="btn btn-fn btn-op" data-action="token" data-value="÷">÷</button>
+
+          <button type="button" class="btn btn-num" data-action="token" data-value="7">7</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="8">8</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="9">9</button>
+          <button type="button" class="btn btn-fn btn-op" data-action="token" data-value="×">×</button>
+
+          <button type="button" class="btn btn-num" data-action="token" data-value="4">4</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="5">5</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="6">6</button>
+          <button type="button" class="btn btn-fn btn-op" data-action="token" data-value="−">−</button>
+
+          <button type="button" class="btn btn-num" data-action="token" data-value="1">1</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="2">2</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="3">3</button>
+          <button type="button" class="btn btn-fn btn-op" data-action="token" data-value="+">+</button>
+
+          <button type="button" class="btn btn-num" data-action="negate" aria-label="Toggle sign">±</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value="0">0</button>
+          <button type="button" class="btn btn-num" data-action="token" data-value=".">.</button>
+          <button type="button" class="btn btn-accent" data-action="evaluate" aria-label="Equals">=</button>
+        </div>
+      </section>
+
+      <section id="converter-view" class="converter-panel hidden" aria-label="Unit converter">
+        <div class="converter-field">
+          <label for="conv-category" class="field-label">Category</label>
+          <select id="conv-category" class="select-input"></select>
+        </div>
+
+        <div class="converter-card">
+          <div class="converter-row">
+            <label for="conv-from-value" class="field-label">From</label>
+            <select id="conv-from-unit" class="select-input" aria-label="Source unit"></select>
+          </div>
+          <input id="conv-from-value" type="number" step="any" class="number-input" value="1" aria-label="Source value" />
+        </div>
+
+        <div class="swap-row">
+          <button type="button" id="conv-swap-btn" class="swap-btn" aria-label="Swap units" title="Swap units">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
+            <span>Swap</span>
+          </button>
+        </div>
+
+        <div class="converter-card">
+          <div class="converter-row">
+            <label for="conv-to-unit" class="field-label">To</label>
+            <select id="conv-to-unit" class="select-input" aria-label="Destination unit"></select>
+          </div>
+          <div class="converter-output-row">
+            <div id="conv-to-value" class="converter-result" aria-live="polite">0</div>
+            <button type="button" id="copy-conv-btn" class="copy-btn" aria-label="Copy converted result" title="Copy result">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="conv-formula" class="formula-bar"></div>
+        <div id="conv-error" class="error-banner hidden" role="alert"></div>
+      </section>
+
+      <aside id="history-panel" class="history-panel collapsed" aria-label="Calculation history">
+        <div class="history-header">
+          <span class="history-title">History</span>
+          <button type="button" id="clear-history-btn" class="text-btn">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="history-empty">No calculations yet.</p>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+    <div class="about-content">
+      <div class="about-header">
+        <img src="./icon.svg" alt="" width="28" height="28" />
+        <div>
+          <h2 id="about-title">CalcUnit</h2>
+          <p class="about-version">Version 1.0.0</p>
+        </div>
+      </div>
+      <p class="about-desc">Offline desktop calculator and unit converter.</p>
+      <div class="about-actions">
+        <button type="button" id="about-close-btn" class="btn btn-accent btn-sm">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
