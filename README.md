@@ -2,6 +2,11 @@
 
 A responsive desktop calculator with scientific functions and unit conversion, built using HTML5, CSS3, Vanilla JavaScript, Math.js, Vite, and Electron.
 
+- **Live Web Demo:** https://axhutoshhhh.github.io/calculator-unit-converter/
+- **macOS (Apple Silicon) Download:** [CalcUnit-1.0.0-mac-arm64.dmg](https://github.com/axhutoshhhh/calculator-unit-converter/releases/download/v1.0.0/CalcUnit-1.0.0-mac-arm64.dmg)
+- **Windows (x64) Download:** [CalcUnit-1.0.0-win-x64.exe](https://github.com/axhutoshhhh/calculator-unit-converter/releases/download/v1.0.0/CalcUnit-1.0.0-win-x64.exe)
+- **All Releases:** https://github.com/axhutoshhhh/calculator-unit-converter/releases/tag/v1.0.0
+
 ## Screenshots
 
 | Standard (Dark) | Scientific (Dark) | Converter (Dark) |
