@@ -5,6 +5,24 @@ const math = create(all, {
   precision: 14
 });
 
+math.import(
+  {
+    factorial: (x) => {
+      if (typeof x !== 'number' || x < 0 || !Number.isInteger(x)) {
+        throw new Error('Factorial requires a non-negative integer');
+      }
+      if (x > 170) {
+        throw new Error('Result is too large');
+      }
+      // Compute iteratively to avoid recursion/override issues
+      let res = 1;
+      for (let i = 2; i <= x; i++) res *= i;
+      return res;
+    }
+  },
+  { override: true }
+);
+
 // Allowed identifiers in expressions
 const ALLOWED_FUNCTIONS = new Set([
   'sin', 'cos', 'tan',
@@ -202,6 +220,9 @@ export function evaluateExpression(rawExpression, { angleMode = 'deg', ans = 0 }
     result = ast.evaluate(scope);
   } catch (err) {
     if (err instanceof Error && err.message) {
+      if (err.message.includes('Value must be non-negative') || err.message.includes('Value must be an integer')) {
+        throw new Error('Factorial requires a non-negative integer');
+      }
       throw err;
     }
     throw new Error('Invalid mathematical expression');
