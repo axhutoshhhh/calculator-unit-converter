@@ -23,7 +23,6 @@ math.import(
   { override: true }
 );
 
-// Allowed identifiers in expressions
 const ALLOWED_FUNCTIONS = new Set([
   'sin', 'cos', 'tan',
   'asin', 'acos', 'atan',
@@ -64,7 +63,6 @@ function validateExpressionSyntax(normalized) {
     throw new Error('Unsupported characters in expression');
   }
 
-  // Check balanced parentheses
   let depth = 0;
   for (const ch of normalized) {
     if (ch === '(') depth++;
@@ -77,7 +75,6 @@ function validateExpressionSyntax(normalized) {
     throw new Error('Unmatched parentheses');
   }
 
-  // Check invalid decimal numbers like 1.2.3
   if (/\d*\.\d*\./.test(normalized)) {
     throw new Error('Invalid decimal number');
   }
